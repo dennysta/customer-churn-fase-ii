@@ -1,4 +1,5 @@
-name: Customer Churn CI Pipeline
+
+name: Customer Churn CI/CD Pipeline
 
 on:
   push:
@@ -30,3 +31,11 @@ jobs:
 
       - name: Verify model integrity
         run: python verify_registry.py
+
+      - name: Deploy to Render
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          curl --fail --silent --show-error \
+            -X POST "$RENDER_DEPLOY_HOOK"
