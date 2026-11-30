@@ -27,3 +27,6 @@ jobs:
 
       - name: Run automated tests
         run: pytest tests/ -v
+
+      - name: Verify model integrity
+        run: python verify_registry.py
