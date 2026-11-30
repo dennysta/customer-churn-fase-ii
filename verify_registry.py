@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 BASE_DIR = Path(__file__).resolve().parent
 REGISTRY_FILE = BASE_DIR / "model_registry" / "manifest.json"
@@ -53,5 +54,7 @@ if __name__ == "__main__":
 
     if all("OK" in result for result in results):
         print("\nTodos los modelos son íntegros.")
+        sys.exit(0)
     else:
         print("\nSe detectaron problemas de integridad.")
+        sys.exit(1)
