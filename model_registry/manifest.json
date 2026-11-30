@@ -10,7 +10,7 @@
     },
     "RandomForest": {
       "file": "modelo_RandomForest.joblib",
-      "sha256": "d8d6e3b7fec1f0ce26431f015a4ae5482361d35a1b4992a71df11a3becceb05",
+      "sha256": "d8d6e3b7fec1f0ce26431f015a4ae5482361d35a1b4992a71df11a3becceb05d",
       "status": "registered"
     }
   }
