@@ -1,0 +1,33 @@
+
+name: Customer Churn Health Monitor
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check API health
+        run: |
+          echo "Checking Customer Churn API..."
+
+          response=$(curl -sS -w "\n%{http_code}" \
+            --max-time 60 \
+            https://customer-churn-fase-ii.onrender.com/health)
+
+          body=$(echo "$response" | head -n 1)
+          status_code=$(echo "$response" | tail -n 1)
+
+          echo "HTTP Status: $status_code"
+          echo "Response: $body"
+
+          if [ "$status_code" != "200" ]; then
+            echo "API health check FAILED"
+            exit 1
+          fi
+
+          echo "API health check PASSED"
