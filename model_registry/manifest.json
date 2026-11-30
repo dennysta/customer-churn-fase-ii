@@ -1,0 +1,17 @@
+
+{
+  "project": "Customer Churn Prediction",
+  "artifact_version": "1.0.0",
+  "models": {
+    "LogisticRegression": {
+      "file": "modelo_LogisticRegression.joblib",
+      "sha256": "a76c311c0be3826d155ddbadf64f794ce1a8a955377270989d9fc143946b9a44",
+      "status": "registered"
+    },
+    "RandomForest": {
+      "file": "modelo_RandomForest.joblib",
+      "sha256": "d8d6e3b7fec1f0ce26431f015a4ae5482361d35a1b4992a71df11a3becceb05",
+      "status": "registered"
+    }
+  }
+}
