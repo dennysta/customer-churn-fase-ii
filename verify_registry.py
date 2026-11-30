@@ -38,7 +38,11 @@ def verify_registry():
         if current_hash == expected_hash:
             results.append(f"{model_name}: OK - Hash válido")
         else:
-            results.append(f"{model_name}: ERROR - Hash no coincide")
+            results.append(
+                f"{model_name}: ERROR - Hash no coincide\n"
+                f"  Esperado: {expected_hash}\n"
+                f"  Actual:   {current_hash}"
+            )
 
     return results
 
