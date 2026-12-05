@@ -5,6 +5,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 import pandas as pd
 import joblib
+from monitoring import log_prediction
 
 # Ruta de la carpeta del proyecto
 BASE_DIR = Path(__file__).resolve().parent
@@ -73,6 +74,8 @@ def predict(cliente: Cliente, modelo: str = "logistic_regression"):
 
     prediccion = int(model.predict(datos)[0])
     probabilidades = model.predict_proba(datos)[0]
+    
+    log_prediction({}, prediccion, modelo)
 
     return {
         "modelo": modelo,
